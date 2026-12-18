@@ -30,10 +30,15 @@ export default function Register() {
     try {
       setLoading(true);
       await register({ ...form, age: Number(form.age) });
-      alert("Registration successful! Please login.");
-      navigate("/login");
+      navigate("/login", {
+        state: { message: "Registration successful! Please login." },
+      });
     } catch (err) {
-      setError(err.response?.data?.message || "Registration failed");
+      const data = err.response?.data;
+      const msg = data?.errors?.length
+        ? data.errors.join(", ")
+        : data?.message || "Registration failed";
+      setError(msg);
     } finally {
       setLoading(false);
     }
@@ -44,7 +49,7 @@ export default function Register() {
 
   return (
     <div className="auth-container">
-      <form className="auth-card" onSubmit={handleSubmit}>
+      <form className="auth-card" onSubmit={handleSubmit} noValidate>
         <h2>Create Account</h2>
 
         {error && <p className="error">{error}</p>}

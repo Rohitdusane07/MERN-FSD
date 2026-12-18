@@ -1,20 +1,26 @@
 
 import { useState } from "react";
-import { Link, useNavigate } from "react-router";
+import { Link, useLocation, useNavigate } from "react-router";
 import { useAuth } from "../context/AuthContext";
 import { validateLogin } from "../utils/validators";
 
 export default function Login() {
-  const { login, sessionMessage } = useAuth();
+  const { login, sessionMessage, setSessionMessage } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
 
   const [form, setForm] = useState({ email: "", password: "" });
   const [error, setError] = useState("");
+  const [successMessage, setSuccessMessage] = useState(
+    location.state?.message || ""
+  );
   const [loading, setLoading] = useState(false);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError("");
+    setSuccessMessage("");
+    setSessionMessage("");
 
     const errors = validateLogin(form);
     if (Object.keys(errors).length) {
@@ -35,13 +41,15 @@ export default function Login() {
 
   return (
     <div className="auth-container">
-      <form className="auth-card" onSubmit={handleSubmit}>
+      <form className="auth-card" onSubmit={handleSubmit} noValidate>
         <h2>Login</h2>
 
-        {sessionMessage && <p className="success">{sessionMessage}</p>}
+        {successMessage && <p className="success">{successMessage}</p>}
+        {sessionMessage && <p className="error">{sessionMessage}</p>}
         {error && <p className="error">{error}</p>}
 
         <input
+          name="email"
           type="email"
           placeholder="Email"
           value={form.email}
@@ -49,6 +57,7 @@ export default function Login() {
         />
 
         <input
+          name="password"
           type="password"
           placeholder="Password"
           value={form.password}

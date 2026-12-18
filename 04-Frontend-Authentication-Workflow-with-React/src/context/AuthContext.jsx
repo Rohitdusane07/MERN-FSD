@@ -73,6 +73,7 @@ export const AuthProvider = ({ children }) => {
     } finally {
       setUser(null);
       setStatus("guest");
+      setSessionMessage("");
     }
   };
 

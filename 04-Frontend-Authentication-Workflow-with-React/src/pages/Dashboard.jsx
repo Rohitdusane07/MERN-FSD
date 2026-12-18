@@ -34,8 +34,10 @@ export default function Dashboard() {
   return (
     <div className="dashboard">
       <div className="dashboard-card">
-        <h1>Welcome, {user?.name || "User"}!</h1>
-        <p>You are successfully logged in.</p>
+        <h1>
+          {user?.role === "ADMIN" ? "Admin Dashboard" : "Customer Dashboard"}
+        </h1>
+        <p>Welcome, {user?.name || "User"}! You are successfully logged in.</p>
 
         <div className="profile">
           <p><strong>Name:</strong> {user?.name || "N/A"}</p>
