@@ -33,7 +33,11 @@ export default function Login() {
       await login(form);
       navigate("/dashboard");
     } catch (err) {
-      setError(err.response?.data?.message || "Login failed");
+      if (!err.response) {
+        setError("Cannot reach the server. Please try again later.");
+      } else {
+        setError(err.response?.data?.message || "Login failed");
+      }
     } finally {
       setLoading(false);
     }
@@ -48,7 +52,9 @@ export default function Login() {
         {sessionMessage && <p className="error">{sessionMessage}</p>}
         {error && <p className="error">{error}</p>}
 
+        <label htmlFor="email">Email</label>
         <input
+          id="email"
           name="email"
           type="email"
           placeholder="Email"
@@ -56,7 +62,9 @@ export default function Login() {
           onChange={(e) => setForm({ ...form, email: e.target.value })}
         />
 
+        <label htmlFor="password">Password</label>
         <input
+          id="password"
           name="password"
           type="password"
           placeholder="Password"

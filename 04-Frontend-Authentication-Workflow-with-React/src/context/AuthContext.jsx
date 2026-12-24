@@ -56,7 +56,17 @@ export const AuthProvider = ({ children }) => {
     };
   }, []);
 
-  const register = (data) => registerUser(data);
+  const register = async (data) => {
+    const res = await registerUser(data);
+    try {
+      await logoutUser();
+    } catch {
+      // Ignore if backend did not set a session cookie on register
+    }
+    setUser(null);
+    setStatus("guest");
+    return res;
+  };
 
   const login = async (credentials) => {
     const res = await loginUser(credentials);

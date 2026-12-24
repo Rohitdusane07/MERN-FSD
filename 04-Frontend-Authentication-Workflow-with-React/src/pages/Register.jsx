@@ -34,11 +34,15 @@ export default function Register() {
         state: { message: "Registration successful! Please login." },
       });
     } catch (err) {
-      const data = err.response?.data;
-      const msg = data?.errors?.length
-        ? data.errors.join(", ")
-        : data?.message || "Registration failed";
-      setError(msg);
+      if (!err.response) {
+        setError("Cannot reach the server. Please try again later.");
+      } else {
+        const data = err.response?.data;
+        const msg = data?.errors?.length
+          ? data.errors.join(", ")
+          : data?.message || "Registration failed";
+        setError(msg);
+      }
     } finally {
       setLoading(false);
     }
@@ -54,14 +58,18 @@ export default function Register() {
 
         {error && <p className="error">{error}</p>}
 
+        <label htmlFor="name">Full Name</label>
         <input
+          id="name"
           name="name"
           placeholder="Full Name"
           value={form.name}
           onChange={update}
         />
 
+        <label htmlFor="email">Email</label>
         <input
+          id="email"
           name="email"
           type="email"
           placeholder="Email"
@@ -69,7 +77,9 @@ export default function Register() {
           onChange={update}
         />
 
+        <label htmlFor="age">Age</label>
         <input
+          id="age"
           name="age"
           type="number"
           placeholder="Age"
@@ -77,7 +87,9 @@ export default function Register() {
           onChange={update}
         />
 
+        <label htmlFor="password">Password</label>
         <input
+          id="password"
           name="password"
           type="password"
           placeholder="Password"

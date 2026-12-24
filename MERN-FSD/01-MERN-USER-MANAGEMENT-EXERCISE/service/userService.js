@@ -2,7 +2,9 @@ const User = require('../model/userSchema');
 
 const addUser = async (userData) => {
   const user = await User.create(userData);
-  return user;
+  const obj = user.toObject();
+  delete obj.password;
+  return obj;
 };
 
 const getAllUsers = async () => {
